@@ -561,7 +561,7 @@ export function ServiceForm({ initial }: { initial: ServiceFormValues }) {
                 <input
                   className={inputClass}
                   dir="ltr"
-                  placeholder="https://pardisservice.ir/services/..."
+                  placeholder="https://pardis-service.ir/services/..."
                   value={values.canonicalUrl}
                   onChange={(event) => setField("canonicalUrl", event.target.value)}
                 />

@@ -280,7 +280,7 @@ export function PostForm({
                 <input
                   className={inputClass}
                   dir="ltr"
-                  placeholder="https://pardisservice.ir/blog/..."
+                  placeholder="https://pardis-service.ir/blog/..."
                   value={values.canonicalUrl}
                   onChange={(event) => setField("canonicalUrl", event.target.value)}
                 />
