@@ -1,14 +1,10 @@
 import Link from "next/link";
-import { House, Mail, MapPin, Phone, Send } from "lucide-react";
-import { mainNav, services, siteConfig, socialLinks } from "@/lib/site-config";
-import { InstagramIcon, LinkedInIcon, YouTubeIcon } from "@/components/ui/brand-icons";
+import { House, Phone } from "lucide-react";
+import { mainNav, services, siteConfig } from "@/lib/site-config";
 
-const socialIconMap = {
-  send: Send,
-  instagram: InstagramIcon,
-  linkedin: LinkedInIcon,
-  youtube: YouTubeIcon,
-} as const;
+const quickLinks = mainNav.filter(
+  (item) => item.href !== "/#about" && item.href !== "/#contact",
+);
 
 export function SiteFooter() {
   return (
@@ -31,27 +27,12 @@ export function SiteFooter() {
           <p className="max-w-xs text-sm leading-7 text-slate-300">
             ارائه‌دهنده بهترین خدمات ساختمانی با کیفیت، قیمت مناسب و متخصصان حرفه‌ای در سراسر پردیس.
           </p>
-          <div className="mt-5 flex gap-3 text-slate-300">
-            {socialLinks.map((social) => {
-              const Icon = socialIconMap[social.icon];
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="rounded-lg bg-white/10 p-2 transition hover:bg-brand-orange"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              );
-            })}
-          </div>
         </div>
 
         <div>
           <h3 className="mb-5 font-extrabold">دسترسی سریع</h3>
           <ul className="grid gap-3 text-sm text-slate-300">
-            {mainNav.map((item) => (
+            {quickLinks.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="transition hover:text-brand-orange">
                   {item.label}
@@ -66,7 +47,10 @@ export function SiteFooter() {
           <ul className="grid gap-3 text-sm text-slate-300">
             {services.slice(0, 5).map((service) => (
               <li key={service.slug}>
-                <Link href="/#services" className="transition hover:text-brand-orange">
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="transition hover:text-brand-orange"
+                >
                   {service.title}
                 </Link>
               </li>
@@ -76,6 +60,9 @@ export function SiteFooter() {
 
         <div>
           <h3 className="mb-5 font-extrabold">تماس با ما</h3>
+          <p className="mb-5 text-sm leading-7 text-slate-300">
+            برای دریافت مشاوره رایگان و سفارش خدمات ساختمانی، با ما تماس بگیرید.
+          </p>
           <ul className="grid gap-4 text-sm text-slate-300">
             <li className="flex items-center gap-3">
               <Phone className="h-4 w-4 text-brand-orange" aria-hidden="true" />
@@ -87,20 +74,6 @@ export function SiteFooter() {
                 {siteConfig.phone}
               </a>
             </li>
-            <li className="flex items-center gap-3">
-              <Mail className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="transition hover:text-brand-orange"
-                dir="ltr"
-              >
-                {siteConfig.email}
-              </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <MapPin className="h-4 w-4 text-brand-orange" aria-hidden="true" />
-              <span>{siteConfig.address}</span>
-            </li>
           </ul>
         </div>
       </div>
@@ -108,14 +81,6 @@ export function SiteFooter() {
       <div className="border-t border-white/15 py-5">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-xs text-slate-400 sm:flex-row">
           <p>© ۱۴۰۵ - کلیه حقوق مادی و معنوی متعلق به {siteConfig.name} می‌باشد.</p>
-          <div className="flex gap-5">
-            <Link href="/#contact" className="transition hover:text-white">
-              قوانین و مقررات
-            </Link>
-            <Link href="/#contact" className="transition hover:text-white">
-              حریم خصوصی
-            </Link>
-          </div>
         </div>
       </div>
     </footer>
