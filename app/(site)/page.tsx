@@ -43,7 +43,11 @@ export default function HomePage() {
           className="object-cover object-[38%_center] md:object-center"
         />
         <div
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,35,70,0.06),rgba(255,255,255,0.12)_42%,rgba(255,255,255,0.90)_72%,rgba(255,255,255,0.94))]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,12,26,0.92)_0%,rgba(3,12,26,0.82)_38%,rgba(3,12,26,0.58)_66%,rgba(3,12,26,0.38)_100%)]"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-[linear-gradient(0deg,rgba(3,12,26,0.55)_0%,rgba(3,12,26,0)_35%,rgba(3,12,26,0)_100%)]"
           aria-hidden="true"
         />
 
@@ -68,33 +72,33 @@ export default function HomePage() {
           </div>
 
           <div className="relative z-10 order-1 max-w-xl text-center md:order-2 md:text-right">
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/75 px-4 py-2 text-xs font-bold text-brand-orange">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold text-orange-200 backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-brand-orange" aria-hidden="true" />
               همراه مطمئن برای خانه و ساختمان شما
             </span>
-            <h1 className="text-4xl leading-[1.5] font-black text-brand-navy sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl leading-[1.5] font-black text-white sm:text-5xl lg:text-6xl">
               همه خدمات ساختمانی
               <span className="block text-brand-orange">در شهر پردیس</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-lg text-base leading-8 font-medium text-slate-700 sm:text-lg md:mx-0">
+            <p className="mx-auto mt-5 max-w-lg text-base leading-8 font-medium text-slate-100 sm:text-lg md:mx-0">
               بهترین متخصصان، کیفیت قابل اعتماد و قیمت مناسب؛ تمام خدمات ساختمانی مورد نیاز شما در
               پردیس، یک‌جا و در دسترس.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
               <Link
                 href="/#services"
-                className="inline-flex items-center gap-3 rounded-full bg-brand-orange px-7 py-3.5 font-bold text-white shadow-lg shadow-orange-200 transition hover:-translate-y-1 hover:bg-orange-600"
+                className="inline-flex items-center gap-3 rounded-full bg-brand-orange px-7 py-3.5 font-bold text-white shadow-lg shadow-orange-950/40 transition hover:-translate-y-1 hover:bg-orange-600"
               >
                 مشاهده خدمات <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </Link>
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-brand-navy/20 bg-white/80 px-6 py-3.5 font-bold text-brand-navy transition hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> درخواست مشاوره
               </Link>
             </div>
-            <div className="mt-9 flex flex-wrap justify-center gap-5 text-xs font-semibold text-slate-600 md:justify-start">
+            <div className="mt-9 flex flex-wrap justify-center gap-5 text-xs font-semibold text-slate-200 md:justify-start">
               <span className="flex items-center gap-2">
                 <BadgeCheck className="h-4 w-4 text-brand-orange" aria-hidden="true" /> متخصصان
                 تاییدشده
@@ -117,9 +121,9 @@ export default function HomePage() {
           <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-brand-navy shadow">
             <ChevronRight className="h-5 w-5" />
           </span>
-          <span className="h-2 w-2 rounded-full bg-slate-300" />
+          <span className="h-2 w-2 rounded-full bg-white/40" />
           <span className="h-2 w-7 rounded-full bg-brand-orange" />
-          <span className="h-2 w-2 rounded-full bg-slate-300" />
+          <span className="h-2 w-2 rounded-full bg-white/40" />
           <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-brand-navy shadow">
             <ChevronLeft className="h-5 w-5" />
           </span>
