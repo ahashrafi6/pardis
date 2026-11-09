@@ -1,0 +1,236 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum LeadStatus {
+  NEW
+  IN_PROGRESS
+  DONE
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(ADMIN)
+  isActive     Boolean    @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  posts        Post[]
+  auditLogs    AuditLog[]
+
+  @@map("users")
+}
+
+model Post {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  excerpt        String        @db.Text
+  contentHtml    String        @db.LongText
+  coverImage     String?
+  coverAlt       String?
+  categoryId     String
+  authorId       String
+  status         ContentStatus @default(DRAFT)
+  publishedAt    DateTime?
+  readingMinutes Int           @default(1)
+  views          Int           @default(0)
+  isFeatured     Boolean       @default(false)
+  seoTitle       String?
+  seoDescription String?       @db.Text
+  ogImage        String?
+  canonicalUrl   String?
+  noIndex        Boolean       @default(false)
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  category       Category      @relation(fields: [categoryId], references: [id])
+  author         User          @relation(fields: [authorId], references: [id])
+  tags           PostTag[]
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+  @@index([deletedAt])
+  @@map("posts")
+}
+
+model Category {
+  id             String  @id @default(cuid())
+  slug           String  @unique
+  title          String
+  description    String? @db.Text
+  order          Int     @default(0)
+  seoTitle       String?
+  seoDescription String? @db.Text
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  posts          Post[]
+
+  @@map("categories")
+}
+
+model Tag {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  title     String
+  createdAt DateTime  @default(now())
+  posts     PostTag[]
+
+  @@map("tags")
+}
+
+model PostTag {
+  postId String
+  tagId  String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@map("post_tags")
+}
+
+model Service {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  shortTitle     String?
+  icon           String        @default("paint-roller")
+  summary        String        @db.Text
+  contentHtml    String        @db.LongText
+  heroImage      String?
+  heroAlt        String?
+  benefits       Json?
+  steps          Json?
+  gallery        Json?
+  ctaTitle       String?
+  ctaText        String?       @db.Text
+  priceNote      String?
+  status         ContentStatus @default(PUBLISHED)
+  isFeatured     Boolean       @default(true)
+  order          Int           @default(0)
+  seoTitle       String?
+  seoDescription String?       @db.Text
+  ogImage        String?
+  canonicalUrl   String?
+  noIndex        Boolean       @default(false)
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  faqs           ServiceFaq[]
+  leads          Lead[]
+
+  @@index([status, order])
+  @@index([deletedAt])
+  @@map("services")
+}
+
+model ServiceFaq {
+  id        String  @id @default(cuid())
+  serviceId String
+  question  String
+  answer    String  @db.Text
+  order     Int     @default(0)
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@index([serviceId, order])
+  @@map("service_faqs")
+}
+
+model Page {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  contentHtml    String        @db.LongText
+  seoTitle       String?
+  seoDescription String?       @db.Text
+  ogImage        String?
+  status         ContentStatus @default(PUBLISHED)
+  noIndex        Boolean       @default(false)
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@map("pages")
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  path      String   @unique
+  mimeType  String
+  sizeBytes Int
+  width     Int?
+  height    Int?
+  alt       String
+  createdAt DateTime @default(now())
+
+  @@map("media")
+}
+
+model Lead {
+  id          String     @id @default(cuid())
+  fullName    String?
+  phone       String
+  message     String?    @db.Text
+  serviceId   String?
+  sourcePage  String
+  status      LeadStatus @default(NEW)
+  note        String?    @db.Text
+  createdAt   DateTime   @default(now())
+  service     Service?   @relation(fields: [serviceId], references: [id])
+
+  @@index([status, createdAt])
+  @@map("leads")
+}
+
+model Setting {
+  key       String   @id
+  value     String   @db.LongText
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+model Redirect {
+  id         String   @id @default(cuid())
+  fromPath   String   @unique
+  toPath     String
+  statusCode Int      @default(301)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  @@map("redirects")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  entity    String
+  entityId  String
+  diff      Json?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([entity, entityId])
+  @@map("audit_logs")
+}

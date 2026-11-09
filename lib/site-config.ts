@@ -13,7 +13,7 @@ export const siteConfig = {
 
 export const mainNav = [
   { label: "صفحه اصلی", href: "/" },
-  { label: "خدمات", href: "/#services" },
+  { label: "خدمات", href: "/services" },
   { label: "مقالات", href: "/#articles" },
   { label: "درباره ما", href: "/#about" },
   { label: "تماس با ما", href: "/#contact" },

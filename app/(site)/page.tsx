@@ -14,7 +14,9 @@ import {
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ServiceCard } from "@/components/site/service-card";
 import { PostCard } from "@/components/site/post-card";
-import { articles, services, whyUs, type WhyUsIconName } from "@/lib/site-config";
+import { ConsultationTrigger } from "@/components/site/consultation-modal";
+import { getPublishedServices } from "@/lib/queries/services";
+import { articles, whyUs, type WhyUsIconName } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -27,7 +29,9 @@ const whyUsIconMap = {
   zap: Zap,
 } satisfies Record<WhyUsIconName, LucideIcon>;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const services = await getPublishedServices();
+
   return (
     <>
       {/* Hero */}
@@ -89,12 +93,9 @@ export default function HomePage() {
               >
                 مشاهده خدمات <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </Link>
-              <Link
-                href="/#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
-              >
+              <ConsultationTrigger className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 font-bold text-white backdrop-blur-sm transition hover:bg-white/20">
                 <Phone className="h-4 w-4" aria-hidden="true" /> درخواست مشاوره
-              </Link>
+              </ConsultationTrigger>
             </div>
             <div className="mt-9 flex flex-wrap justify-center gap-5 text-xs font-semibold text-slate-200 md:justify-start">
               <span className="flex items-center gap-2">
@@ -119,12 +120,17 @@ export default function HomePage() {
           <SectionHeading title="خدمات ما" />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
             {services.map((service) => (
-              <ServiceCard key={service.slug} title={service.title} icon={service.icon} />
+              <ServiceCard
+                key={service.slug}
+                slug={service.slug}
+                title={service.shortTitle ?? service.title}
+                icon={service.icon}
+              />
             ))}
           </div>
           <div className="mt-7 text-center">
             <Link
-              href="/#services"
+              href="/services"
               className="inline-flex items-center gap-2 text-sm font-bold text-brand-orange transition hover:text-orange-700"
             >
               مشاهده همه خدمات <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -185,12 +191,9 @@ export default function HomePage() {
             <h2 className="text-2xl font-black sm:text-3xl">نیاز به مشاوره دارید؟</h2>
             <p className="mt-3 text-sm text-blue-100">همین حالا با ما تماس بگیرید</p>
           </div>
-          <Link
-            href="/#contact"
-            className="relative inline-flex items-center gap-3 rounded-full bg-brand-orange px-8 py-4 font-extrabold text-white shadow-lg shadow-black/20 transition hover:-translate-y-1 hover:bg-orange-600"
-          >
+          <ConsultationTrigger className="relative inline-flex items-center gap-3 rounded-full bg-brand-orange px-8 py-4 font-extrabold text-white shadow-lg shadow-black/20 transition hover:-translate-y-1 hover:bg-orange-600">
             <Phone className="h-5 w-5" aria-hidden="true" /> تماس با ما
-          </Link>
+          </ConsultationTrigger>
         </div>
       </section>
     </>

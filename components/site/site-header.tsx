@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { House } from "lucide-react";
-import { mainNav, siteConfig } from "@/lib/site-config";
+import { House, Phone } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 import { MobileMenu } from "@/components/site/mobile-menu";
+import { SiteNav } from "@/components/site/site-nav";
+import { ConsultationTrigger } from "@/components/site/consultation-modal";
 
 export function SiteHeader() {
   return (
@@ -26,27 +28,15 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav
-            className="hidden items-center gap-7 text-sm font-semibold text-slate-700 lg:flex"
-            aria-label="منوی اصلی"
-          >
-            {mainNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={
-                  item.href === "/"
-                    ? "border-b-2 border-brand-orange pb-2 text-brand-orange"
-                    : "transition hover:text-brand-orange"
-                }
-                aria-current={item.href === "/" ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <SiteNav />
 
           <div className="flex shrink-0 items-center gap-2">
+            <ConsultationTrigger
+              ariaLabel="تماس و درخواست مشاوره"
+              className="group grid h-10 w-10 place-items-center rounded-full bg-brand-orange text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600"
+            >
+              <Phone className="h-4 w-4 transition group-hover:scale-110" aria-hidden="true" />
+            </ConsultationTrigger>
             <MobileMenu />
           </div>
         </div>

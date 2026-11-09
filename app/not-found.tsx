@@ -4,6 +4,7 @@ import { House } from "lucide-react";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { BackToTop } from "@/components/site/back-to-top";
+import { ConsultationProvider } from "@/components/site/consultation-modal";
 
 export const metadata: Metadata = {
   title: "صفحه یافت نشد",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <>
+    <ConsultationProvider>
       <SiteHeader />
       <main
         id="main"
@@ -37,6 +38,6 @@ export default function NotFound() {
       </main>
       <SiteFooter />
       <BackToTop />
-    </>
+    </ConsultationProvider>
   );
 }

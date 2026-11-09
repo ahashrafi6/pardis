@@ -4,9 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { mainNav } from "@/lib/site-config";
+import { useConsultation } from "@/components/site/consultation-modal";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const { openConsultation } = useConsultation();
 
   return (
     <div className="lg:hidden">
@@ -33,16 +35,30 @@ export function MobileMenu() {
         }`}
       >
         <div className="grid gap-3 text-sm font-semibold">
-          {mainNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="rounded-lg px-2 py-1.5 text-slate-700 transition hover:bg-orange-50 hover:text-brand-orange"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {mainNav.map((item) =>
+            item.href === "/#contact" ? (
+              <button
+                key={item.href}
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  openConsultation();
+                }}
+                className="rounded-lg px-2 py-1.5 text-right text-slate-700 transition hover:bg-orange-50 hover:text-brand-orange"
+              >
+                {item.label}
+              </button>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-2 py-1.5 text-slate-700 transition hover:bg-orange-50 hover:text-brand-orange"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
         </div>
       </nav>
     </div>
