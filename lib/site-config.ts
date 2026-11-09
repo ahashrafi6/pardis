@@ -1,14 +1,14 @@
 export const siteConfig = {
-  name: "شهرخدمات",
-  tagline: "همه خدمات ساختمانی در شهر شما",
+  name: "پردیس سرویس",
+  tagline: "همه خدمات ساختمانی در شهر پردیس",
   description:
-    "بهترین متخصصان، کیفیت قابل اعتماد و قیمت مناسب؛ تمام خدمات مورد نیاز ساختمان، یک‌جا و در دسترس شماست.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://shahrekhadamat.ir",
+    "بهترین متخصصان، کیفیت قابل اعتماد و قیمت مناسب؛ تمام خدمات ساختمانی مورد نیاز شما در پردیس، یک‌جا و در دسترس.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pardisservice.ir",
   locale: "fa_IR",
   phone: "۰۲۱-۱۲۳۴۵۶۷۸",
   phoneHref: "tel:+982112345678",
-  email: "info@shahrekhadamat.ir",
-  address: "تهران، خیابان آزادی، پلاک ۱۲۳",
+  email: "info@pardisservice.ir",
+  address: "پردیس، تهران",
 } as const;
 
 export const mainNav = [

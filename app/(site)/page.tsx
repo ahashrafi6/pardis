@@ -62,7 +62,7 @@ export default function HomePage() {
                 aria-hidden="true"
               />
               <div className="absolute right-4 bottom-4 rounded-xl bg-white/90 px-4 py-2 text-xs font-bold text-brand-navy shadow">
-                متخصصان حرفه‌ای شهر شما
+                متخصصان حرفه‌ای شهر پردیس
               </div>
             </div>
           </div>
@@ -74,11 +74,11 @@ export default function HomePage() {
             </span>
             <h1 className="text-4xl leading-[1.5] font-black text-brand-navy sm:text-5xl lg:text-6xl">
               همه خدمات ساختمانی
-              <span className="block text-brand-orange">در شهر شما</span>
+              <span className="block text-brand-orange">در شهر پردیس</span>
             </h1>
             <p className="mx-auto mt-5 max-w-lg text-base leading-8 font-medium text-slate-700 sm:text-lg md:mx-0">
-              بهترین متخصصان، کیفیت قابل اعتماد و قیمت مناسب؛ تمام خدمات مورد نیاز ساختمان، یک‌جا و
-              در دسترس شماست.
+              بهترین متخصصان، کیفیت قابل اعتماد و قیمت مناسب؛ تمام خدمات ساختمانی مورد نیاز شما در
+              پردیس، یک‌جا و در دسترس.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
               <Link

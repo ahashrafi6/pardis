@@ -29,7 +29,7 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="max-w-xs text-sm leading-7 text-slate-300">
-            ارائه‌دهنده بهترین خدمات ساختمانی با کیفیت، قیمت مناسب و متخصصان حرفه‌ای در سراسر شهر.
+            ارائه‌دهنده بهترین خدمات ساختمانی با کیفیت، قیمت مناسب و متخصصان حرفه‌ای در سراسر پردیس.
           </p>
           <div className="mt-5 flex gap-3 text-slate-300">
             {socialLinks.map((social) => {
