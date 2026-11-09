@@ -33,7 +33,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative min-h-[610px] overflow-hidden pt-28 sm:min-h-[650px]">
         <Image
-          src="/images/hero-building.jpg"
+          src="/images/hero-building-v2.jpg"
           alt=""
           fill
           priority
@@ -53,8 +53,8 @@ export default function HomePage() {
           <div className="order-2 flex items-end justify-center md:order-1 md:justify-start">
             <div className="relative h-[320px] w-[270px] overflow-hidden rounded-t-[48%] rounded-b-3xl border-8 border-white/60 shadow-2xl sm:h-[420px] sm:w-[340px] md:h-[470px] md:w-[370px]">
               <Image
-                src="/images/hero-worker.jpg"
-                alt="متخصص حرفه‌ای ساختمانی در حال کار"
+                src="/images/hero-worker-v2.jpg"
+                alt="نمونه اجرای کابینت و بازسازی آشپزخانه توسط پردیس سرویس"
                 fill
                 sizes="(min-width: 768px) 370px, (min-width: 640px) 340px, 270px"
                 className="object-cover object-[center_25%]"

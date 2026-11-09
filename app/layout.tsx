@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/hero-building.jpg",
+        url: "/images/hero-building-v2.jpg",
         width: 1800,
         height: 1200,
         alt: siteConfig.tagline,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: defaultTitle,
     description: siteConfig.description,
-    images: ["/images/hero-building.jpg"],
+    images: ["/images/hero-building-v2.jpg"],
   },
   robots: {
     index: true,
