@@ -4,8 +4,6 @@ import Link from "next/link";
 import {
   ArrowLeft,
   BadgeCheck,
-  ChevronLeft,
-  ChevronRight,
   Clock3,
   Headset,
   Phone,
@@ -112,21 +110,6 @@ export default function HomePage() {
               </span>
             </div>
           </div>
-        </div>
-
-        <div
-          className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2"
-          aria-hidden="true"
-        >
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-brand-navy shadow">
-            <ChevronRight className="h-5 w-5" />
-          </span>
-          <span className="h-2 w-2 rounded-full bg-white/40" />
-          <span className="h-2 w-7 rounded-full bg-brand-orange" />
-          <span className="h-2 w-2 rounded-full bg-white/40" />
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-brand-navy shadow">
-            <ChevronLeft className="h-5 w-5" />
-          </span>
         </div>
       </section>
 
