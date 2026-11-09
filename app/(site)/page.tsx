@@ -16,7 +16,9 @@ import { ServiceCard } from "@/components/site/service-card";
 import { PostCard } from "@/components/site/post-card";
 import { ConsultationTrigger } from "@/components/site/consultation-modal";
 import { getPublishedServices } from "@/lib/queries/services";
-import { articles, whyUs, type WhyUsIconName } from "@/lib/site-config";
+import { getLatestPosts } from "@/lib/queries/posts";
+import { formatPostDate, formatReadingTime } from "@/lib/format";
+import { whyUs, type WhyUsIconName } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -30,7 +32,7 @@ const whyUsIconMap = {
 } satisfies Record<WhyUsIconName, LucideIcon>;
 
 export default async function HomePage() {
-  const services = await getPublishedServices();
+  const [services, posts] = await Promise.all([getPublishedServices(), getLatestPosts(4)]);
 
   return (
     <>
@@ -146,7 +148,7 @@ export default async function HomePage() {
             title="جدیدترین مقالات"
             action={
               <Link
-                href="/#articles"
+                href="/blog"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-brand-orange transition hover:text-orange-700"
               >
                 مشاهده همه مقالات <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -154,10 +156,26 @@ export default async function HomePage() {
             }
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {articles.map((post) => (
-              <PostCard key={post.slug} post={post} />
+            {posts.map((post) => (
+              <PostCard
+                key={post.id}
+                post={{
+                  slug: post.slug,
+                  title: post.title,
+                  category: post.category.title,
+                  image: post.coverImage ?? "/images/article-decor.jpg",
+                  imageAlt: post.coverAlt ?? post.title,
+                  readingTime: formatReadingTime(post.readingMinutes),
+                  date: post.publishedAt ? formatPostDate(post.publishedAt) : "",
+                }}
+              />
             ))}
           </div>
+          {posts.length === 0 ? (
+            <p className="rounded-2xl border border-dashed border-slate-200 bg-white px-5 py-10 text-center text-sm text-slate-500">
+              هنوز مقاله‌ای منتشر نشده است.
+            </p>
+          ) : null}
         </div>
       </section>
 

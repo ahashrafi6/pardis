@@ -13,11 +13,12 @@ export type PostCardData = {
 };
 
 export function PostCard({ post }: { post: PostCardData }) {
+  const href = `/blog/${post.slug}`;
+
   return (
     <article className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-card">
-      {/* TODO(phase-03): link to /blog/[slug] once the blog is live. */}
       <Link
-        href="/#articles"
+        href={href}
         className="relative block h-48 overflow-hidden"
         tabIndex={-1}
         aria-hidden="true"
@@ -26,7 +27,7 @@ export function PostCard({ post }: { post: PostCardData }) {
           src={post.image}
           alt={post.imageAlt}
           fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition duration-500 group-hover:scale-[1.06]"
         />
         <span className="absolute top-3 right-3 rounded-full bg-brand-orange px-3 py-1 text-xs font-bold text-white">
@@ -35,7 +36,7 @@ export function PostCard({ post }: { post: PostCardData }) {
       </Link>
       <div className="p-4">
         <h3 className="mb-4 line-clamp-2 text-sm leading-7 font-extrabold text-brand-navy">
-          <Link href="/#articles" className="transition hover:text-brand-orange">
+          <Link href={href} className="transition hover:text-brand-orange">
             {post.title}
           </Link>
         </h3>

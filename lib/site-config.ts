@@ -14,7 +14,7 @@ export const siteConfig = {
 export const mainNav = [
   { label: "صفحه اصلی", href: "/" },
   { label: "خدمات", href: "/services" },
-  { label: "مقالات", href: "/#articles" },
+  { label: "مقالات", href: "/blog" },
   { label: "درباره ما", href: "/#about" },
   { label: "تماس با ما", href: "/#contact" },
 ] as const;
@@ -31,45 +31,6 @@ export const services = [
 ] as const;
 
 export type ServiceIconName = (typeof services)[number]["icon"];
-
-export const articles = [
-  {
-    slug: "choosing-color-for-building",
-    title: "راهنمای انتخاب رنگ مناسب ساختمان",
-    category: "نقاشی ساختمان",
-    image: "/images/article-paint.jpg",
-    imageAlt: "نمای داخلی ساختمان با رنگ‌آمیزی جدید",
-    readingTime: "۴ دقیقه مطالعه",
-    date: "۱۴۰۵/۰۷/۱۵",
-  },
-  {
-    slug: "electrical-safety-guide",
-    title: "راهنمای ایمنی در برق ساختمان",
-    category: "برق ساختمان",
-    image: "/images/article-electrical.jpg",
-    imageAlt: "تابلو برق و تجهیزات برق ساختمان",
-    readingTime: "۷ دقیقه مطالعه",
-    date: "۱۴۰۵/۰۷/۲۰",
-  },
-  {
-    slug: "knauf-benefits",
-    title: "مزایای استفاده از کناف در ساختمان",
-    category: "کناف",
-    image: "/images/article-knauf.jpg",
-    imageAlt: "سقف و دیوار کناف در فضای داخلی مدرن",
-    readingTime: "۵ دقیقه مطالعه",
-    date: "۱۴۰۵/۰۷/۱۸",
-  },
-  {
-    slug: "interior-design-tips",
-    title: "۵ نکته مهم برای دکوراسیون داخلی",
-    category: "دکوراسیون",
-    image: "/images/article-decor.jpg",
-    imageAlt: "دکوراسیون داخلی نشیمن با مبلمان مدرن",
-    readingTime: "۶ دقیقه مطالعه",
-    date: "۱۴۰۵/۰۷/۲۵",
-  },
-] as const;
 
 export const whyUs = [
   {

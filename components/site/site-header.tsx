@@ -1,9 +1,35 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { House, Phone } from "lucide-react";
-import { siteConfig } from "@/lib/site-config";
+import { mainNav, siteConfig } from "@/lib/site-config";
 import { MobileMenu } from "@/components/site/mobile-menu";
 import { SiteNav } from "@/components/site/site-nav";
 import { ConsultationTrigger } from "@/components/site/consultation-modal";
+
+/**
+ * The active link is resolved on the client with usePathname. On routes whose
+ * params are not known at build time (paginated archives) that URL data can
+ * only be read inside Suspense, so the shell renders this static fallback.
+ */
+function SiteNavFallback() {
+  return (
+    <nav
+      className="hidden items-center gap-7 text-sm font-semibold text-slate-700 lg:flex"
+      aria-label="منوی اصلی"
+      aria-hidden="true"
+    >
+      {mainNav.map((item) =>
+        item.href === "/#contact" ? (
+          <span key={item.href}>{item.label}</span>
+        ) : (
+          <Link key={item.href} href={item.href} className="transition hover:text-brand-orange">
+            {item.label}
+          </Link>
+        ),
+      )}
+    </nav>
+  );
+}
 
 export function SiteHeader() {
   return (
@@ -28,7 +54,9 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <SiteNav />
+          <Suspense fallback={<SiteNavFallback />}>
+            <SiteNav />
+          </Suspense>
 
           <div className="flex shrink-0 items-center gap-2">
             <ConsultationTrigger

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Eye, FilePenLine, PanelsTopLeft, Plus, Users } from "lucide-react";
+import { ArrowLeft, Eye, FilePenLine, FileText, PanelsTopLeft, Plus, Users } from "lucide-react";
 import { prisma } from "@/lib/db";
 
 export const metadata: Metadata = {
@@ -8,17 +8,19 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminDashboardPage() {
-  const [services, published, drafts, leads] = await Promise.all([
+  const [posts, publishedPosts, draftPosts, services, leads] = await Promise.all([
+    prisma.post.count({ where: { deletedAt: null } }),
+    prisma.post.count({ where: { deletedAt: null, status: "PUBLISHED" } }),
+    prisma.post.count({ where: { deletedAt: null, status: "DRAFT" } }),
     prisma.service.count({ where: { deletedAt: null } }),
-    prisma.service.count({ where: { deletedAt: null, status: "PUBLISHED" } }),
-    prisma.service.count({ where: { deletedAt: null, status: "DRAFT" } }),
     prisma.lead.count(),
   ]);
 
   const stats = [
+    { label: "کل مقالات", value: posts, icon: FileText, href: "/admin/posts" },
+    { label: "مقالات منتشرشده", value: publishedPosts, icon: Eye, href: "/admin/posts" },
+    { label: "پیش‌نویس مقالات", value: draftPosts, icon: FilePenLine, href: "/admin/posts" },
     { label: "کل خدمات", value: services, icon: PanelsTopLeft, href: "/admin/services" },
-    { label: "منتشرشده", value: published, icon: Eye, href: "/admin/services" },
-    { label: "پیش‌نویس", value: drafts, icon: FilePenLine, href: "/admin/services" },
     { label: "درخواست‌ها", value: leads, icon: Users, href: "/admin/leads" },
   ];
 
@@ -29,16 +31,25 @@ export default async function AdminDashboardPage() {
           <h1 className="text-xl font-black text-brand-navy">داشبورد</h1>
           <p className="mt-1 text-sm text-slate-500">خلاصه وضعیت محتوای سایت</p>
         </div>
-        <Link
-          href="/admin/services/new"
-          className="inline-flex items-center gap-2 rounded-xl bg-brand-orange px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          خدمت جدید
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/admin/posts/new"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-brand-navy transition hover:border-orange-200 hover:text-brand-orange"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            مقاله جدید
+          </Link>
+          <Link
+            href="/admin/services/new"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand-orange px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            خدمت جدید
+          </Link>
+        </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
@@ -55,18 +66,34 @@ export default async function AdminDashboardPage() {
         })}
       </div>
 
-      <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="font-extrabold text-brand-navy">شروع سریع</h2>
-        <p className="mt-2 text-sm leading-7 text-slate-500">
-          محتوای صفحات خدمات، شامل توضیحات، مزایا، مراحل انجام، سوالات متداول و اطلاعات سئو، از بخش
-          «خدمات» قابل ویرایش است. تغییرات بلافاصله روی سایت اعمال می‌شود.
-        </p>
-        <Link
-          href="/admin/services"
-          className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-orange transition hover:text-orange-700"
-        >
-          مدیریت خدمات <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        </Link>
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 className="font-extrabold text-brand-navy">نوشتن و انتشار مقاله</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-500">
+            مقاله جدید بسازید، دسته‌بندی و تصویر شاخص را انتخاب کنید و اطلاعات سئو را تکمیل کنید.
+            پیش‌نویس‌ها تا زمان انتشار در سایت نمایش داده نمی‌شوند.
+          </p>
+          <Link
+            href="/admin/posts"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-orange transition hover:text-orange-700"
+          >
+            مدیریت مقالات <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 className="font-extrabold text-brand-navy">ویرایش صفحات خدمات</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-500">
+            محتوای صفحات خدمات، شامل توضیحات، مزایا، مراحل انجام، سوالات متداول و اطلاعات سئو، از
+            بخش «خدمات» قابل ویرایش است.
+          </p>
+          <Link
+            href="/admin/services"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-orange transition hover:text-orange-700"
+          >
+            مدیریت خدمات <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </div>
   );
