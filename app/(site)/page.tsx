@@ -43,11 +43,11 @@ export default function HomePage() {
           className="object-cover object-[38%_center] md:object-center"
         />
         <div
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,12,26,0.92)_0%,rgba(3,12,26,0.82)_38%,rgba(3,12,26,0.58)_66%,rgba(3,12,26,0.38)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(3,12,26,0.70)_0%,rgba(3,12,26,0.58)_38%,rgba(3,12,26,0.38)_66%,rgba(3,12,26,0.20)_100%)]"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-[linear-gradient(0deg,rgba(3,12,26,0.55)_0%,rgba(3,12,26,0)_35%,rgba(3,12,26,0)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(0deg,rgba(3,12,26,0.35)_0%,rgba(3,12,26,0)_35%,rgba(3,12,26,0)_100%)]"
           aria-hidden="true"
         />
 
