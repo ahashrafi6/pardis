@@ -2,19 +2,19 @@
 
 ## پشته
 
-| لایه | انتخاب | توضیح |
-| --- | --- | --- |
-| فریم‌ورک | Next.js (App Router) + React 19 + TypeScript | نسخه پایدار هنگام مرحله ۰ پین می‌شود |
-| استایل | Tailwind CSS v4 + توکن‌های CSS | جایگزین CDN فعلی؛ همان رنگ‌ها و سایه‌ها |
-| فونت | Vazirmatn لوکال با `next/font/local` | حذف وابستگی به fonts.googleapis.com |
-| آیکون | `lucide-react` | جایگزین اسکریپت CDN و `data-lucide` |
-| دیتابیس | MySQL 8 در پروداکشن / MariaDB 10.4 در XAMPP | سازگاری کامل با Prisma |
-| ORM | Prisma | migration + seed + type-safe queries |
-| احراز هویت | Auth.js (Credentials + JWT) | رمز هش‌شده با bcrypt/argon2 |
-| ادیتور | Tiptap | خروجی HTML، sanitize سرور |
-| اعتبارسنجی | Zod | فرم‌ها، Server Actions، env |
-| تاریخ شمسی | `Intl.DateTimeFormat('fa-IR')` یا `date-fns-jalali` | بدون وابستگی سنگین در کلاینت |
-| استقرار | Docker Compose (app + db) یا PM2 + Nginx | هر دو مستند می‌شوند |
+| لایه       | انتخاب                                              | توضیح                                   |
+| ---------- | --------------------------------------------------- | --------------------------------------- |
+| فریم‌ورک   | Next.js (App Router) + React 19 + TypeScript        | نسخه پایدار هنگام مرحله ۰ پین می‌شود    |
+| استایل     | Tailwind CSS v4 + توکن‌های CSS                      | جایگزین CDN فعلی؛ همان رنگ‌ها و سایه‌ها |
+| فونت       | Vazirmatn لوکال با `next/font/local`                | حذف وابستگی به fonts.googleapis.com     |
+| آیکون      | `lucide-react`                                      | جایگزین اسکریپت CDN و `data-lucide`     |
+| دیتابیس    | MySQL 8 در پروداکشن / MariaDB 10.4 در XAMPP         | سازگاری کامل با Prisma                  |
+| ORM        | Prisma                                              | migration + seed + type-safe queries    |
+| احراز هویت | Auth.js (Credentials + JWT)                         | رمز هش‌شده با bcrypt/argon2             |
+| ادیتور     | Tiptap                                              | خروجی HTML، sanitize سرور               |
+| اعتبارسنجی | Zod                                                 | فرم‌ها، Server Actions، env             |
+| تاریخ شمسی | `Intl.DateTimeFormat('fa-IR')` یا `date-fns-jalali` | بدون وابستگی سنگین در کلاینت            |
+| استقرار    | Docker Compose (app + db) یا PM2 + Nginx            | هر دو مستند می‌شوند                     |
 
 ## اصول
 
@@ -86,22 +86,22 @@ docs/
 
 ## نقشه مسیرها
 
-| مسیر | نوع | رندر |
-| --- | --- | --- |
-| `/` | عمومی | ISR |
-| `/services` | عمومی | ISR |
-| `/services/[slug]` | عمومی | SSG + ISR |
-| `/blog` | عمومی | ISR + pagination |
-| `/blog/category/[slug]` | عمومی | ISR |
-| `/blog/[slug]` | عمومی | SSG + ISR |
-| `/contact` | عمومی | Dynamic (فرم) |
-| `/[slug]` | صفحه ثابت قابل ویرایش | SSG + ISR |
-| `/admin/**` | محافظت‌شده | Dynamic |
-| `/api/auth/*` | Auth.js | Dynamic |
-| `/api/upload` | محافظت‌شده | Dynamic |
-| `/sitemap.xml` | SEO | Dynamic/cached |
-| `/robots.txt` | SEO | Static |
-| `/rss.xml` | SEO | Cached |
+| مسیر                    | نوع                   | رندر             |
+| ----------------------- | --------------------- | ---------------- |
+| `/`                     | عمومی                 | ISR              |
+| `/services`             | عمومی                 | ISR              |
+| `/services/[slug]`      | عمومی                 | SSG + ISR        |
+| `/blog`                 | عمومی                 | ISR + pagination |
+| `/blog/category/[slug]` | عمومی                 | ISR              |
+| `/blog/[slug]`          | عمومی                 | SSG + ISR        |
+| `/contact`              | عمومی                 | Dynamic (فرم)    |
+| `/[slug]`               | صفحه ثابت قابل ویرایش | SSG + ISR        |
+| `/admin/**`             | محافظت‌شده            | Dynamic          |
+| `/api/auth/*`           | Auth.js               | Dynamic          |
+| `/api/upload`           | محافظت‌شده            | Dynamic          |
+| `/sitemap.xml`          | SEO                   | Dynamic/cached   |
+| `/robots.txt`           | SEO                   | Static           |
+| `/rss.xml`              | SEO                   | Cached           |
 
 ## جریان انتشار محتوا
 

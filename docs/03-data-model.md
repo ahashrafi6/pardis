@@ -14,53 +14,53 @@
 
 ### User
 
-| فیلد | نوع | توضیح |
-| --- | --- | --- |
-| id | String @id | |
-| name | String | |
-| email | String @unique | ورود |
-| passwordHash | String | bcrypt/argon2 |
-| role | Role (ADMIN, EDITOR) | پیش‌فرض ADMIN برای تک‌کاربر |
-| isActive | Boolean | غیرفعال‌سازی |
-| lastLoginAt | DateTime? | |
+| فیلد         | نوع                  | توضیح                       |
+| ------------ | -------------------- | --------------------------- |
+| id           | String @id           |                             |
+| name         | String               |                             |
+| email        | String @unique       | ورود                        |
+| passwordHash | String               | bcrypt/argon2               |
+| role         | Role (ADMIN, EDITOR) | پیش‌فرض ADMIN برای تک‌کاربر |
+| isActive     | Boolean              | غیرفعال‌سازی                |
+| lastLoginAt  | DateTime?            |                             |
 
 ### Post (مقاله)
 
-| فیلد | نوع | توضیح |
-| --- | --- | --- |
-| id | String @id | |
-| slug | String @unique | URL |
-| title | String | |
-| excerpt | String @db.Text | خلاصه/توضیح متا پیش‌فرض |
-| contentHtml | LongText | خروجی sanitizeشده |
-| coverImage | String? | مسیر تصویر |
-| coverAlt | String? | alt اجباری در UI |
-| categoryId | String | FK → Category |
-| authorId | String | FK → User |
-| status | PostStatus | |
-| publishedAt | DateTime? | زمان انتشار واقعی |
-| readingMinutes | Int | محاسبه خودکار |
-| views | Int @default(0) | اختیاری |
-| isFeatured | Boolean | نمایش ویژه |
-| seoTitle | String? | پیش‌فرض title |
-| seoDescription | String? | پیش‌فرض excerpt |
-| ogImage | String? | پیش‌فرض cover |
-| canonicalUrl | String? | برای محتوای بازنشرشده |
-| noIndex | Boolean @default(false) | |
-| deletedAt | DateTime? | حذف نرم |
-| tags | Tag[] | رابطه چندبه‌چند |
+| فیلد           | نوع                     | توضیح                   |
+| -------------- | ----------------------- | ----------------------- |
+| id             | String @id              |                         |
+| slug           | String @unique          | URL                     |
+| title          | String                  |                         |
+| excerpt        | String @db.Text         | خلاصه/توضیح متا پیش‌فرض |
+| contentHtml    | LongText                | خروجی sanitizeشده       |
+| coverImage     | String?                 | مسیر تصویر              |
+| coverAlt       | String?                 | alt اجباری در UI        |
+| categoryId     | String                  | FK → Category           |
+| authorId       | String                  | FK → User               |
+| status         | PostStatus              |                         |
+| publishedAt    | DateTime?               | زمان انتشار واقعی       |
+| readingMinutes | Int                     | محاسبه خودکار           |
+| views          | Int @default(0)         | اختیاری                 |
+| isFeatured     | Boolean                 | نمایش ویژه              |
+| seoTitle       | String?                 | پیش‌فرض title           |
+| seoDescription | String?                 | پیش‌فرض excerpt         |
+| ogImage        | String?                 | پیش‌فرض cover           |
+| canonicalUrl   | String?                 | برای محتوای بازنشرشده   |
+| noIndex        | Boolean @default(false) |                         |
+| deletedAt      | DateTime?               | حذف نرم                 |
+| tags           | Tag[]                   | رابطه چندبه‌چند         |
 
 ### Category
 
-| فیلد | نوع |
-| --- | --- |
-| id, slug @unique, title, description?, order, seoTitle?, seoDescription? | |
+| فیلد                                                                     | نوع |
+| ------------------------------------------------------------------------ | --- |
+| id, slug @unique, title, description?, order, seoTitle?, seoDescription? |     |
 
 ### Tag
 
-| فیلد | نوع |
-| --- | --- |
-| id, slug @unique, title | |
+| فیلد                    | نوع |
+| ----------------------- | --- |
+| id, slug @unique, title |     |
 
 ### PostTag
 
@@ -68,28 +68,28 @@
 
 ### Service (خدمت)
 
-| فیلد | نوع | توضیح |
-| --- | --- | --- |
-| id | String @id | |
-| slug | String @unique | |
-| title | String | «نقاشی ساختمان» |
-| shortTitle | String? | برای کارت |
-| icon | String | نام آیکون lucide |
-| summary | Text | توضیح کوتاه |
-| contentHtml | LongText | توضیحات کامل |
-| heroImage | String? | |
-| heroAlt | String? | |
-| benefits | Json? | آرایه `{title, description, icon?}` |
-| steps | Json? | آرایه `{title, description}` |
-| gallery | Json? | آرایه `{src, alt}` |
-| ctaTitle, ctaText | String? | |
-| priceNote | String? | «قیمت از ...» اختیاری |
-| status | ContentStatus | |
-| isFeatured | Boolean | |
-| order | Int | ترتیب در گرید |
-| seoTitle, seoDescription, ogImage, canonicalUrl | | |
-| noIndex | Boolean | |
-| faqs | ServiceFaq[] | |
+| فیلد                                            | نوع            | توضیح                               |
+| ----------------------------------------------- | -------------- | ----------------------------------- |
+| id                                              | String @id     |                                     |
+| slug                                            | String @unique |                                     |
+| title                                           | String         | «نقاشی ساختمان»                     |
+| shortTitle                                      | String?        | برای کارت                           |
+| icon                                            | String         | نام آیکون lucide                    |
+| summary                                         | Text           | توضیح کوتاه                         |
+| contentHtml                                     | LongText       | توضیحات کامل                        |
+| heroImage                                       | String?        |                                     |
+| heroAlt                                         | String?        |                                     |
+| benefits                                        | Json?          | آرایه `{title, description, icon?}` |
+| steps                                           | Json?          | آرایه `{title, description}`        |
+| gallery                                         | Json?          | آرایه `{src, alt}`                  |
+| ctaTitle, ctaText                               | String?        |                                     |
+| priceNote                                       | String?        | «قیمت از ...» اختیاری               |
+| status                                          | ContentStatus  |                                     |
+| isFeatured                                      | Boolean        |                                     |
+| order                                           | Int            | ترتیب در گرید                       |
+| seoTitle, seoDescription, ogImage, canonicalUrl |                |                                     |
+| noIndex                                         | Boolean        |                                     |
+| faqs                                            | ServiceFaq[]   |                                     |
 
 ### ServiceFaq
 
@@ -103,15 +103,15 @@
 
 ### Media
 
-| فیلد | نوع |
-| --- | --- |
-| id, filename, path @unique, mimeType, sizeBytes, width?, height?, alt, createdAt | |
+| فیلد                                                                             | نوع |
+| -------------------------------------------------------------------------------- | --- |
+| id, filename, path @unique, mimeType, sizeBytes, width?, height?, alt, createdAt |     |
 
 ### Lead (درخواست مشاوره/تماس)
 
-| فیلد | نوع |
-| --- | --- |
-| id, fullName, phone, message, serviceId?, sourcePage, status (NEW, IN_PROGRESS, DONE), note?, createdAt | |
+| فیلد                                                                                                    | نوع |
+| ------------------------------------------------------------------------------------------------------- | --- |
+| id, fullName, phone, message, serviceId?, sourcePage, status (NEW, IN_PROGRESS, DONE), note?, createdAt |     |
 
 ### Setting (کی‌وی singleton)
 
