@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import TiptapImage from "@tiptap/extension-image";
 import {
   Bold,
   Heading2,
   Heading3,
+  Image as ImageIcon,
   Italic,
   Link2,
   List,
@@ -16,6 +18,7 @@ import {
   Undo2,
   Unlink,
 } from "lucide-react";
+import { MediaPickerDialog } from "@/components/admin/media-picker";
 
 function ToolbarButton({
   label,
@@ -47,7 +50,7 @@ function ToolbarButton({
   );
 }
 
-function Toolbar({ editor }: { editor: Editor }) {
+function Toolbar({ editor, onInsertImage }: { editor: Editor; onInsertImage: () => void }) {
   function setLink() {
     const previous = editor.getAttributes("link").href as string | undefined;
     const url = window.prompt("نشانی لینک را وارد کنید:", previous ?? "https://");
@@ -122,6 +125,9 @@ function Toolbar({ editor }: { editor: Editor }) {
       >
         <Unlink className="h-4 w-4" />
       </ToolbarButton>
+      <ToolbarButton label="افزودن تصویر" onClick={onInsertImage}>
+        <ImageIcon className="h-4 w-4" />
+      </ToolbarButton>
       <span className="mx-1 h-5 w-px bg-slate-200" aria-hidden="true" />
       <ToolbarButton
         label="واگرد"
@@ -149,6 +155,7 @@ export function RichTextEditor({
   onChange: (html: string) => void;
 }) {
   const [, setRevision] = useState(0);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -159,6 +166,14 @@ export function RichTextEditor({
           openOnClick: false,
           autolink: true,
           defaultProtocol: "https",
+        },
+      }),
+      TiptapImage.configure({
+        inline: false,
+        allowBase64: false,
+        HTMLAttributes: {
+          loading: "lazy",
+          decoding: "async",
         },
       }),
     ],
@@ -191,9 +206,19 @@ export function RichTextEditor({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white focus-within:border-brand-orange focus-within:ring-2 focus-within:ring-orange-100">
-      <Toolbar editor={editor} />
-      <EditorContent editor={editor} />
-    </div>
+    <>
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white focus-within:border-brand-orange focus-within:ring-2 focus-within:ring-orange-100">
+        <Toolbar editor={editor} onInsertImage={() => setPickerOpen(true)} />
+        <EditorContent editor={editor} />
+      </div>
+      <MediaPickerDialog
+        open={pickerOpen}
+        title="افزودن تصویر به متن"
+        onClose={() => setPickerOpen(false)}
+        onSelect={(item) => {
+          editor.chain().focus().setImage({ src: item.path, alt: item.alt }).run();
+        }}
+      />
+    </>
   );
 }

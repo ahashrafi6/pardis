@@ -8,6 +8,7 @@ import type { ServiceFormValues } from "@/lib/service-form";
 import type { SaveServiceState } from "@/app/admin/(dashboard)/services/actions";
 import { saveServiceAction } from "@/app/admin/(dashboard)/services/actions";
 import { RichTextEditor } from "@/components/admin/rich-text-editor";
+import { MediaField } from "@/components/admin/media-field";
 
 const inputClass =
   "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-brand-orange focus:ring-2 focus:ring-orange-100";
@@ -46,8 +47,6 @@ export function ServiceForm({ initial }: { initial: ServiceFormValues }) {
   function setField<K extends keyof ServiceFormValues>(key: K, value: ServiceFormValues[K]) {
     setValues((current) => ({ ...current, [key]: value }));
   }
-
-  const previewImage = values.heroImage.startsWith("/") ? values.heroImage : null;
 
   return (
     <form action={formAction}>
@@ -318,21 +317,30 @@ export function ServiceForm({ initial }: { initial: ServiceFormValues }) {
 
           <Section
             title="گالری تصاویر"
-            description="فقط مسیر داخلی تصویر مثل /images/example.jpg پذیرفته می‌شود."
+            description="تصویر را از کتابخانه انتخاب کنید یا آدرس داخلی آن را وارد کنید."
           >
             <div className="grid gap-3">
               {values.gallery.map((item, index) => (
-                <div key={`gallery-${index}`} className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
-                  <input
-                    className={inputClass}
-                    dir="ltr"
-                    placeholder="/images/example.jpg"
+                <div
+                  key={`gallery-${index}`}
+                  className="grid items-start gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+                >
+                  <MediaField
+                    compact
                     value={item.src}
-                    onChange={(event) =>
+                    onChange={(value) =>
                       setField(
                         "gallery",
                         values.gallery.map((row, rowIndex) =>
-                          rowIndex === index ? { ...row, src: event.target.value } : row,
+                          rowIndex === index ? { ...row, src: value } : row,
+                        ),
+                      )
+                    }
+                    onSelect={(media) =>
+                      setField(
+                        "gallery",
+                        values.gallery.map((row, rowIndex) =>
+                          rowIndex === index && !row.alt.trim() ? { ...row, alt: media.alt } : row,
                         ),
                       )
                     }
@@ -502,14 +510,15 @@ export function ServiceForm({ initial }: { initial: ServiceFormValues }) {
             </div>
           </Section>
 
-          <Section title="تصویر شاخص" description="آدرس تصویر داخلی سایت.">
+          <Section
+            title="تصویر شاخص"
+            description="از کتابخانه انتخاب کنید یا آدرس داخلی تصویر را وارد کنید."
+          >
             <div className="grid gap-3">
-              <input
-                className={inputClass}
-                dir="ltr"
-                placeholder="/images/example.jpg"
+              <MediaField
                 value={values.heroImage}
-                onChange={(event) => setField("heroImage", event.target.value)}
+                onChange={(value) => setField("heroImage", value)}
+                placeholder="/uploads/…"
               />
               <input
                 className={inputClass}
@@ -517,14 +526,6 @@ export function ServiceForm({ initial }: { initial: ServiceFormValues }) {
                 value={values.heroAlt}
                 onChange={(event) => setField("heroAlt", event.target.value)}
               />
-              {previewImage ? (
-                <div
-                  className="h-32 rounded-xl border border-slate-200 bg-slate-100 bg-cover bg-center"
-                  style={{ backgroundImage: `url(${previewImage})` }}
-                  role="img"
-                  aria-label={values.heroAlt || "پیش‌نمایش تصویر"}
-                />
-              ) : null}
             </div>
           </Section>
 
@@ -549,16 +550,12 @@ export function ServiceForm({ initial }: { initial: ServiceFormValues }) {
                   onChange={(event) => setField("seoDescription", event.target.value)}
                 />
               </label>
-              <label className={labelClass}>
-                تصویر OG
-                <input
-                  className={inputClass}
-                  dir="ltr"
-                  placeholder="/images/example.jpg"
-                  value={values.ogImage}
-                  onChange={(event) => setField("ogImage", event.target.value)}
-                />
-              </label>
+              <MediaField
+                label="تصویر OG"
+                value={values.ogImage}
+                onChange={(value) => setField("ogImage", value)}
+                placeholder="/uploads/…"
+              />
               <label className={labelClass}>
                 آدرس Canonical
                 <input

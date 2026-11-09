@@ -28,6 +28,7 @@ const allowedTags = [
   "td",
   "figure",
   "figcaption",
+  "img",
 ];
 
 /**
@@ -39,6 +40,7 @@ export function sanitizeContent(html: string): string {
     allowedTags,
     allowedAttributes: {
       a: ["href", "title", "target", "rel"],
+      img: ["src", "alt", "title", "width", "height", "loading", "decoding"],
       th: ["colspan", "rowspan"],
       td: ["colspan", "rowspan"],
     },

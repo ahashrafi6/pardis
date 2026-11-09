@@ -80,6 +80,10 @@
     @apply font-extrabold text-brand-navy;
   }
 
+  .rich-text img {
+    @apply my-4 h-auto w-full rounded-xl border border-slate-200 object-cover;
+  }
+
   .rich-text table {
     @apply w-full border-collapse overflow-hidden rounded-xl text-right text-xs;
   }
@@ -127,6 +131,10 @@
 
   .tiptap-content a {
     @apply font-bold text-brand-orange underline underline-offset-4;
+  }
+
+  .tiptap-content img {
+    @apply my-3 h-auto max-h-96 w-full rounded-lg border border-slate-200 object-cover;
   }
 
   .tiptap-content p.is-editor-empty:first-child::before {

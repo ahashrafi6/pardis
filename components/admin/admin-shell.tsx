@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ExternalLink, Inbox, LayoutDashboard, LogOut, PanelsTopLeft } from "lucide-react";
+import { ExternalLink, Images, Inbox, LayoutDashboard, LogOut, PanelsTopLeft } from "lucide-react";
 import { logoutAction } from "@/app/admin/login/actions";
 
 const navItems = [
   { href: "/admin", label: "داشبورد", icon: LayoutDashboard },
   { href: "/admin/services", label: "خدمات", icon: PanelsTopLeft },
+  { href: "/admin/media", label: "کتابخانه فایل", icon: Images },
   { href: "/admin/leads", label: "درخواست‌ها", icon: Inbox },
 ] as const;
 
