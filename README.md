@@ -11,7 +11,7 @@
 
 ```bash
 npm install
-cp .env.example .env.local
+# متغیرهای DATABASE_URL، NEXT_PUBLIC_SITE_URL، SESSION_PASSWORD و ADMIN_* را در .env.local تنظیم کنید
 npm run dev
 ```
 
@@ -19,15 +19,15 @@ npm run dev
 
 ## اجرای با Docker
 
-پیش‌نیاز: Docker و Docker Compose.
+پیش‌نیاز: Docker و Docker Compose. فقط فایل‌های `Dockerfile`، `docker-compose.yml` و `.env.docker.example` را روی سرور کنار هم بگذارید (یا ریپازیتوری را کلون کنید)؛ بقیه سورس داخل Dockerfile از گیت گرفته می‌شود.
 
 ```bash
-git clone https://github.com/ahashrafi6/pardis.git
-cd pardis
 cp .env.docker.example .env.docker
 # رمزها، SESSION_PASSWORD و اطلاعات ادمین را در .env.docker تغییر دهید
 docker compose --env-file .env.docker up -d --build
 ```
+
+سورس اپلیکیشن داخل خود `Dockerfile` از ریپازیتوری عمومی <https://github.com/ahashrafi6/pardis.git> (برنچ `main`) کلون می‌شود؛ نیازی به کپی سورس روی سرور نیست. با `REPO_URL` و `REPO_REF` می‌توان مخزن/برنچ یا تگ دیگری را مشخص کرد. برای دریافت آخرین کامیت‌ها بعد از اولین build، دستور build را با `--no-cache` اجرا کنید یا `REPO_REF` را روی همان کامیت/تگ جدید بگذارید.
 
 - `db`: MySQL 8 با دیتابیس `pardis` (utf8mb4) و حجم پایدار `mysql_data`.
 - `migrate`: قبل از اپ اجرا می‌شود، `prisma migrate deploy` را اعمال می‌کند و اگر جدول کاربران خالی باشد، داده اولیه (خدمات، مقالات، دسته‌بندی‌ها و کاربر ادمین) را seed می‌کند. با `SEED_ON_EMPTY=false` می‌توانید seed خودکار را خاموش کنید.

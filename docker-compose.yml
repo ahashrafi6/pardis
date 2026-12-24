@@ -24,6 +24,9 @@ services:
     build:
       context: .
       target: migrator
+      args:
+        REPO_URL: ${REPO_URL:-https://github.com/ahashrafi6/pardis.git}
+        REPO_REF: ${REPO_REF:-main}
     restart: "no"
     environment:
       DATABASE_URL: mysql://${MYSQL_USER:-pardis}:${MYSQL_PASSWORD}@db:3306/${MYSQL_DATABASE:-pardis}
@@ -40,6 +43,8 @@ services:
       context: .
       target: runner
       args:
+        REPO_URL: ${REPO_URL:-https://github.com/ahashrafi6/pardis.git}
+        REPO_REF: ${REPO_REF:-main}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://pardis-service.ir}
     restart: unless-stopped
     init: true
