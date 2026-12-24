@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { io } from "next/cache";
 import { ArrowLeft, ChevronLeft, Phone } from "lucide-react";
 import { getPublishedServices } from "@/lib/queries/services";
 import { siteConfig } from "@/lib/site-config";
@@ -26,7 +28,32 @@ const breadcrumbJsonLd = {
   ],
 };
 
-export default async function ServicesPage() {
+export default function ServicesPage() {
+  return (
+    <Suspense fallback={<ServicesSkeleton />}>
+      <ServicesContent />
+    </Suspense>
+  );
+}
+
+function ServicesSkeleton() {
+  return (
+    <div className="pt-28">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+        <div className="h-10 w-2/3 animate-pulse rounded bg-slate-100" />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="h-48 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-48 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-48 animate-pulse rounded-2xl bg-slate-100" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function ServicesContent() {
+  await io();
+
   const services = await getPublishedServices();
 
   const itemListJsonLd = {

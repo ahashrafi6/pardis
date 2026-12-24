@@ -4,8 +4,8 @@ import { useActionState, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, Save } from "lucide-react";
 import type { PostFormValues } from "@/lib/post-form";
-import type { SavePostState } from "@/app/admin/(dashboard)/posts/actions";
-import { savePostAction } from "@/app/admin/(dashboard)/posts/actions";
+import type { SavePostState } from "@/app/6415/(dashboard)/posts/actions";
+import { savePostAction } from "@/app/6415/(dashboard)/posts/actions";
 import { RichTextEditor } from "@/components/admin/rich-text-editor";
 import { MediaField } from "@/components/admin/media-field";
 
@@ -62,7 +62,7 @@ export function PostForm({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link
-            href="/admin/posts"
+            href="/6415/posts"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-brand-orange"
           >
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -112,7 +112,7 @@ export function PostForm({
         <p className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
           <AlertTriangle className="h-4 w-4" aria-hidden="true" />
           هنوز دسته‌بندی ندارید.
-          <Link href="/admin/categories" className="font-extrabold underline underline-offset-4">
+          <Link href="/6415/categories" className="font-extrabold underline underline-offset-4">
             ساخت دسته‌بندی
           </Link>
         </p>

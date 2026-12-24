@@ -1,7 +1,7 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { deleteCategoryAction } from "@/app/admin/(dashboard)/categories/actions";
+import { deleteCategoryAction } from "@/app/6415/(dashboard)/categories/actions";
 
 export function DeleteCategoryButton({
   id,

@@ -45,14 +45,14 @@ export default async function AdminPostsPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href="/admin/categories"
+            href="/6415/categories"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-brand-navy transition hover:border-orange-200 hover:text-brand-orange"
           >
             <FolderTree className="h-4 w-4" aria-hidden="true" />
             دسته‌بندی‌ها
           </Link>
           <Link
-            href="/admin/posts/new"
+            href="/6415/posts/new"
             className="inline-flex items-center gap-2 rounded-xl bg-brand-orange px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
@@ -64,7 +64,7 @@ export default async function AdminPostsPage() {
       <PostList posts={rows} />
 
       <Link
-        href="/admin"
+        href="/6415"
         className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-brand-orange"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

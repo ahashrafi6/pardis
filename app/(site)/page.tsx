@@ -11,6 +11,8 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { Suspense } from "react";
+import { io } from "next/cache";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ServiceCard } from "@/components/site/service-card";
 import { PostCard } from "@/components/site/post-card";
@@ -21,7 +23,10 @@ import { formatPostDate, formatReadingTime } from "@/lib/format";
 import { whyUs, type WhyUsIconName } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/rss.xml" },
+  },
 };
 
 const whyUsIconMap = {
@@ -31,7 +36,32 @@ const whyUsIconMap = {
   zap: Zap,
 } satisfies Record<WhyUsIconName, LucideIcon>;
 
-export default async function HomePage() {
+export default function HomePage() {
+  return (
+    <Suspense fallback={<HomeSkeleton />}>
+      <HomeContent />
+    </Suspense>
+  );
+}
+
+function HomeSkeleton() {
+  return (
+    <div className="pt-28">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+        <div className="h-80 animate-pulse rounded-3xl bg-slate-100" />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="h-40 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-40 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-40 animate-pulse rounded-2xl bg-slate-100" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function HomeContent() {
+  await io();
+
   const [services, posts] = await Promise.all([getPublishedServices(), getLatestPosts(4)]);
 
   return (

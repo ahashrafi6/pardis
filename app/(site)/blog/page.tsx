@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { io } from "next/cache";
 import { BlogArchive } from "@/components/site/blog-archive";
 import { BlogListJsonLd } from "@/components/site/blog-jsonld";
 import { getPublishedCategories, getPublishedPosts } from "@/lib/queries/posts";
@@ -22,7 +24,32 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function BlogIndexPage() {
+export default function BlogIndexPage() {
+  return (
+    <Suspense fallback={<BlogIndexSkeleton />}>
+      <BlogIndexContent />
+    </Suspense>
+  );
+}
+
+function BlogIndexSkeleton() {
+  return (
+    <div className="pt-28">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+        <div className="h-10 w-2/3 animate-pulse rounded bg-slate-100" />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="h-56 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-56 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-56 animate-pulse rounded-2xl bg-slate-100" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function BlogIndexContent() {
+  await io();
+
   const [{ posts, totalPages }, categories] = await Promise.all([
     getPublishedPosts({ page: 1 }),
     getPublishedCategories(),

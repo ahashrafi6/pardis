@@ -222,7 +222,7 @@ export async function savePostAction(
     updateTag(`category-${previousCategorySlug}`);
   }
 
-  redirect(`/admin/posts/${postId}?saved=1`);
+  redirect(`/6415/posts/${postId}?saved=1`);
 }
 
 export async function deletePostAction(formData: FormData): Promise<void> {
@@ -230,7 +230,7 @@ export async function deletePostAction(formData: FormData): Promise<void> {
 
   const id = String(formData.get("id") ?? "");
   if (!id) {
-    redirect("/admin/posts");
+    redirect("/6415/posts");
   }
 
   const post = await prisma.post.findUnique({
@@ -239,7 +239,7 @@ export async function deletePostAction(formData: FormData): Promise<void> {
   });
 
   if (!post || post.deletedAt) {
-    redirect("/admin/posts");
+    redirect("/6415/posts");
   }
 
   await prisma.post.update({
@@ -252,5 +252,5 @@ export async function deletePostAction(formData: FormData): Promise<void> {
   updateTag(`post-${post.slug}`);
   updateTag(`category-${post.category.slug}`);
 
-  redirect("/admin/posts");
+  redirect("/6415/posts");
 }

@@ -96,7 +96,7 @@ docs/
 | `/blog/[slug]`          | عمومی                 | SSG + ISR        |
 | `/contact`              | عمومی                 | Dynamic (فرم)    |
 | `/[slug]`               | صفحه ثابت قابل ویرایش | SSG + ISR        |
-| `/admin/**`             | محافظت‌شده            | Dynamic          |
+| `/6415/**`             | محافظت‌شده            | Dynamic          |
 | `/api/auth/*`           | Auth.js               | Dynamic          |
 | `/api/upload`           | محافظت‌شده            | Dynamic          |
 | `/sitemap.xml`          | SEO                   | Dynamic/cached   |
@@ -105,7 +105,7 @@ docs/
 
 ## جریان انتشار محتوا
 
-1. ادمین در `/admin` مقاله را ایجاد/ویرایش می‌کند (پیش‌نویس).
+1. ادمین در `/6415` مقاله را ایجاد/ویرایش می‌کند (پیش‌نویس).
 2. پیش‌نمایش با همان کامپوننت رندر صفحه عمومی.
 3. «انتشار» → `status=PUBLISHED`، `publishedAt` ست می‌شود.
 4. Server Action تگ‌های مربوطه (`posts`, `post:<slug>`, `sitemap`) را `revalidateTag` می‌کند.

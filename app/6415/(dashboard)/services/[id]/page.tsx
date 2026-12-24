@@ -75,7 +75,7 @@ export default async function EditServicePage({ params, searchParams }: PageProp
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
         <Link
-          href={service.status === "PUBLISHED" ? `/services/${service.slug}` : "/admin/services"}
+          href={service.status === "PUBLISHED" ? `/services/${service.slug}` : "/6415/services"}
           target={service.status === "PUBLISHED" ? "_blank" : undefined}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-brand-orange"
         >

@@ -1,7 +1,7 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { deletePostAction } from "@/app/admin/(dashboard)/posts/actions";
+import { deletePostAction } from "@/app/6415/(dashboard)/posts/actions";
 
 export function DeletePostButton({ id, title }: { id: string; title: string }) {
   return (

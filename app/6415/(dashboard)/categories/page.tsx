@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2, FolderTree, Plus, TriangleAlert } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { toPersianDigits } from "@/lib/format";
-import { saveCategoryAction } from "@/app/admin/(dashboard)/categories/actions";
+import { saveCategoryAction } from "@/app/6415/(dashboard)/categories/actions";
 import { DeleteCategoryButton } from "@/components/admin/delete-category-button";
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ export default async function AdminCategoriesPage({ searchParams }: PageProps) {
           </p>
         </div>
         <Link
-          href="/admin/posts"
+          href="/6415/posts"
           className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-brand-navy transition hover:border-orange-200 hover:text-brand-orange"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />

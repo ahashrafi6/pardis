@@ -68,7 +68,7 @@ export default async function EditPostPage({ params, searchParams }: PageProps) 
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
         <Link
-          href={post.status === "PUBLISHED" ? `/blog/${post.slug}` : "/admin/posts"}
+          href={post.status === "PUBLISHED" ? `/blog/${post.slug}` : "/6415/posts"}
           target={post.status === "PUBLISHED" ? "_blank" : undefined}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-brand-orange"
         >

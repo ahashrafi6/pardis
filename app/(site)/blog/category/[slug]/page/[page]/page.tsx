@@ -25,8 +25,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     notFound();
   }
 
-  const title = `مقالات ${category.title} – صفحه ${toPersianDigits(page)}`;
-  const description = `صفحه ${toPersianDigits(page)} آرشیو مقالات ${category.title} در پردیس سرویس.`;
+  const title = `${category.seoTitle ?? `مقالات ${category.title}`} – صفحه ${toPersianDigits(page)}`;
+  const description =
+    category.seoDescription ??
+    `صفحه ${toPersianDigits(page)} آرشیو مقالات ${category.title} در پردیس سرویس.`;
 
   return {
     title,

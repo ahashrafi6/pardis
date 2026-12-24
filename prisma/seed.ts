@@ -660,7 +660,7 @@ async function main() {
   const settings: Record<string, unknown> = {
     "site.name": "پردیس سرویس",
     "site.description": "همه خدمات ساختمانی در شهر پردیس",
-    "contact.phone": "۰۲۱-۱۲۳۴۵۶۷۸",
+    "contact.phone": "۰۹۳۵۷۲۸۹۷۹۹",
     "contact.email": "info@pardisservice.ir",
     "contact.address": "پردیس، تهران",
   };

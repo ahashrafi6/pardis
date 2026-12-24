@@ -5,8 +5,8 @@ import Link from "next/link";
 import { ArrowRight, Plus, Save, Trash2 } from "lucide-react";
 import { services as iconServices } from "@/lib/site-config";
 import type { ServiceFormValues } from "@/lib/service-form";
-import type { SaveServiceState } from "@/app/admin/(dashboard)/services/actions";
-import { saveServiceAction } from "@/app/admin/(dashboard)/services/actions";
+import type { SaveServiceState } from "@/app/6415/(dashboard)/services/actions";
+import { saveServiceAction } from "@/app/6415/(dashboard)/services/actions";
 import { RichTextEditor } from "@/components/admin/rich-text-editor";
 import { MediaField } from "@/components/admin/media-field";
 
@@ -55,7 +55,7 @@ export function ServiceForm({ initial }: { initial: ServiceFormValues }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link
-            href="/admin/services"
+            href="/6415/services"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-brand-orange"
           >
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

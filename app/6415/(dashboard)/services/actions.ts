@@ -232,7 +232,7 @@ export async function saveServiceAction(
     updateTag(`service-${previousSlug}`);
   }
 
-  redirect(`/admin/services/${serviceId}?saved=1`);
+  redirect(`/6415/services/${serviceId}?saved=1`);
 }
 
 export async function deleteServiceAction(formData: FormData): Promise<void> {
@@ -240,7 +240,7 @@ export async function deleteServiceAction(formData: FormData): Promise<void> {
 
   const id = String(formData.get("id") ?? "");
   if (!id) {
-    redirect("/admin/services");
+    redirect("/6415/services");
   }
 
   const service = await prisma.service.findUnique({
@@ -249,7 +249,7 @@ export async function deleteServiceAction(formData: FormData): Promise<void> {
   });
 
   if (!service || service.deletedAt) {
-    redirect("/admin/services");
+    redirect("/6415/services");
   }
 
   await prisma.service.update({
@@ -260,5 +260,5 @@ export async function deleteServiceAction(formData: FormData): Promise<void> {
   updateTag("services");
   updateTag(`service-${service.slug}`);
 
-  redirect("/admin/services");
+  redirect("/6415/services");
 }

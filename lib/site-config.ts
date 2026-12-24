@@ -5,8 +5,8 @@ export const siteConfig = {
     "بهترین متخصصان، کیفیت قابل اعتماد و قیمت مناسب؛ تمام خدمات ساختمانی مورد نیاز شما در پردیس، یک‌جا و در دسترس.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://pardis-service.ir",
   locale: "fa_IR",
-  phone: "۰۲۱-۱۲۳۴۵۶۷۸",
-  phoneHref: "tel:+982112345678",
+  phone: "۰۹۳۵۷۲۸۹۷۹۹",
+  phoneHref: "tel:+989357289799",
   email: "info@pardisservice.ir",
   address: "پردیس، تهران",
 } as const;

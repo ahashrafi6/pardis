@@ -35,6 +35,8 @@ export type CategoryWithCount = {
   slug: string;
   title: string;
   description: string | null;
+  seoTitle: string | null;
+  seoDescription: string | null;
   postCount: number;
 };
 
@@ -199,7 +201,14 @@ export async function getPublishedCategories(): Promise<CategoryWithCount[]> {
   const [categories, counts] = await Promise.all([
     prisma.category.findMany({
       orderBy: [{ order: "asc" }, { title: "asc" }],
-      select: { id: true, slug: true, title: true, description: true },
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        description: true,
+        seoTitle: true,
+        seoDescription: true,
+      },
     }),
     prisma.post.groupBy({
       by: ["categoryId"],
@@ -228,6 +237,8 @@ export async function getCategoryBySlug(slug: string): Promise<CategoryWithCount
       slug: true,
       title: true,
       description: true,
+      seoTitle: true,
+      seoDescription: true,
       _count: { select: { posts: { where: publishedWhere } } },
     },
   });
@@ -241,6 +252,8 @@ export async function getCategoryBySlug(slug: string): Promise<CategoryWithCount
     slug: category.slug,
     title: category.title,
     description: category.description,
+    seoTitle: category.seoTitle,
+    seoDescription: category.seoDescription,
     postCount: category._count.posts,
   };
 }

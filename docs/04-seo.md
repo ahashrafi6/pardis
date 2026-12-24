@@ -6,7 +6,7 @@
 
 - [ ] هر صفحه عمومی HTML کامل و قابل ایندکس در سرور رندر می‌شود (SSG/ISR).
 - [ ] محتوای اصلی بدون نیاز به اجرای JS در DOM اولیه است.
-- [ ] `robots.txt` با `Allow: /` و `Disallow: /admin`, `/api` و ارجاع به sitemap.
+- [ ] `robots.txt` با `Allow: /` و `Disallow: /6415`, `/api` و ارجاع به sitemap.
 - [ ] `sitemap.xml` داینامیک شامل articles، services، categories، pages؛ فقط URLهای 200 و بدون noindex.
 - [ ] `lastModified` واقعی در sitemap از `updatedAt`.
 - [ ] ۴۰۴ واقعی برای اسلاگ نامعتبر (status 404 نه soft-404).

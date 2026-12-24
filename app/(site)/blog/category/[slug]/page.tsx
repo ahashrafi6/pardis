@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { BlogArchive } from "@/components/site/blog-archive";
 import { BlogListJsonLd } from "@/components/site/blog-jsonld";
 import { getCategoryBySlug, getPublishedCategories, getPublishedPosts } from "@/lib/queries/posts";
@@ -7,11 +8,6 @@ import { getCategoryBySlug, getPublishedCategories, getPublishedPosts } from "@/
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
-
-export async function generateStaticParams() {
-  const categories = await getPublishedCategories();
-  return categories.map((category) => ({ slug: category.slug }));
-}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -21,8 +17,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     notFound();
   }
 
-  const title = `مقالات ${category.title}`;
+  const title = category.seoTitle ?? `مقالات ${category.title}`;
   const description =
+    category.seoDescription ??
     category.description ??
     `آرشیو مقالات دسته ${category.title} در پردیس سرویس؛ راهنمای انتخاب، هزینه و اجرای خدمات ساختمانی در پردیس.`;
 
@@ -42,7 +39,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function BlogCategoryPage({ params }: PageProps) {
+export default function BlogCategoryPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<BlogCategorySkeleton />}>
+      <BlogCategoryContent params={params} />
+    </Suspense>
+  );
+}
+
+function BlogCategorySkeleton() {
+  return (
+    <div className="pt-28">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+        <div className="h-5 w-32 animate-pulse rounded bg-slate-100" />
+        <div className="mt-6 h-10 w-2/3 animate-pulse rounded bg-slate-100" />
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="h-56 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-56 animate-pulse rounded-2xl bg-slate-100" />
+          <div className="h-56 animate-pulse rounded-2xl bg-slate-100" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function BlogCategoryContent({ params }: PageProps) {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
 

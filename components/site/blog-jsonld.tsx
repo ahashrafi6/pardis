@@ -12,25 +12,42 @@ export function BlogListJsonLd({
 }) {
   const baseUrl = `${siteConfig.url}/blog`;
   const pageUrl = page <= 1 ? baseUrl : `${baseUrl}/page/${page}`;
-  const listUrl = category ? `${siteConfig.url}/blog/category/${category.slug}` : pageUrl;
+  const categoryBaseUrl = category ? `${baseUrl}/category/${category.slug}` : null;
+  const listUrl = categoryBaseUrl
+    ? page <= 1
+      ? categoryBaseUrl
+      : `${categoryBaseUrl}/page/${page}`
+    : pageUrl;
+
+  const breadcrumbItems = [
+    { "@type": "ListItem", position: 1, name: "خانه", item: siteConfig.url },
+    { "@type": "ListItem", position: 2, name: "مقالات", item: baseUrl },
+    ...(category
+      ? [
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: category.title,
+            item: categoryBaseUrl,
+          },
+        ]
+      : []),
+    ...(page > 1
+      ? [
+          {
+            "@type": "ListItem",
+            position: category ? 4 : 3,
+            name: `صفحه ${page}`,
+            item: listUrl,
+          },
+        ]
+      : []),
+  ];
 
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "خانه", item: siteConfig.url },
-      { "@type": "ListItem", position: 2, name: "مقالات", item: baseUrl },
-      ...(category
-        ? [
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: category.title,
-              item: `${siteConfig.url}/blog/category/${category.slug}`,
-            },
-          ]
-        : []),
-    ],
+    itemListElement: breadcrumbItems,
   };
 
   const collection = {

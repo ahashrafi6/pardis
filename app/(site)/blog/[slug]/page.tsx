@@ -2,22 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CalendarDays, ChevronDown, ChevronLeft, Clock3, Phone, UserRound } from "lucide-react";
 import { ConsultationTrigger } from "@/components/site/consultation-modal";
 import { BlogGrid } from "@/components/site/blog-grid";
 import { buildArticleContent, type TocItem } from "@/lib/post-content";
 import { formatPostDate, formatReadingTime } from "@/lib/format";
-import { getPostBySlug, getRelatedPosts, getPublishedPostSlugs } from "@/lib/queries/posts";
+import { getPostBySlug, getRelatedPosts } from "@/lib/queries/posts";
 import { siteConfig } from "@/lib/site-config";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
-
-export async function generateStaticParams() {
-  const slugs = await getPublishedPostSlugs();
-  return slugs.map((slug) => ({ slug }));
-}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -113,7 +109,27 @@ function ArticleToc({ items, variant }: { items: TocItem[]; variant: "mobile" | 
   );
 }
 
-export default async function ArticleDetailPage({ params }: PageProps) {
+export default function ArticleDetailPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<ArticleSkeleton />}>
+      <ArticleDetail params={params} />
+    </Suspense>
+  );
+}
+
+function ArticleSkeleton() {
+  return (
+    <div className="pt-28">
+      <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
+        <div className="h-5 w-32 animate-pulse rounded bg-slate-100" />
+        <div className="mt-6 h-10 w-3/4 animate-pulse rounded bg-slate-100" />
+        <div className="mt-8 h-72 animate-pulse rounded-2xl bg-slate-100" />
+      </div>
+    </div>
+  );
+}
+
+async function ArticleDetail({ params }: PageProps) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 

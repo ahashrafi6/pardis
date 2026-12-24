@@ -1,7 +1,7 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { deleteServiceAction } from "@/app/admin/(dashboard)/services/actions";
+import { deleteServiceAction } from "@/app/6415/(dashboard)/services/actions";
 
 export function DeleteServiceButton({ id, title }: { id: string; title: string }) {
   return (

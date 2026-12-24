@@ -44,7 +44,7 @@ export default async function AdminServicesPage() {
           </p>
         </div>
         <Link
-          href="/admin/services/new"
+          href="/6415/services/new"
           className="inline-flex items-center gap-2 rounded-xl bg-brand-orange px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -89,7 +89,7 @@ export default async function AdminServicesPage() {
                   </Link>
                 ) : null}
                 <Link
-                  href={`/admin/services/${service.id}`}
+                  href={`/6415/services/${service.id}`}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy px-3 py-2 text-xs font-bold text-white transition hover:bg-[#123b69]"
                 >
                   <FilePenLine className="h-3.5 w-3.5" aria-hidden="true" />
@@ -105,7 +105,7 @@ export default async function AdminServicesPage() {
       </div>
 
       <Link
-        href="/admin"
+        href="/6415"
         className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-brand-orange"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

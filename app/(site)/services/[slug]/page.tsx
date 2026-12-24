@@ -4,11 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, CheckCircle2, ChevronDown, ChevronLeft, Phone, Sparkles } from "lucide-react";
-import {
-  getPublishedServices,
-  getPublishedServiceSlugs,
-  getServiceBySlug,
-} from "@/lib/queries/services";
+import { getPublishedServices, getServiceBySlug } from "@/lib/queries/services";
 import { parseBenefits, parseGallery, parseSteps } from "@/lib/service-content";
 import { siteConfig } from "@/lib/site-config";
 import { ServiceIcon } from "@/components/site/service-icon";
@@ -18,11 +14,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
-
-export async function generateStaticParams() {
-  const slugs = await getPublishedServiceSlugs();
-  return slugs.map((slug) => ({ slug }));
-}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;

@@ -12,15 +12,15 @@ import {
   LogOut,
   PanelsTopLeft,
 } from "lucide-react";
-import { logoutAction } from "@/app/admin/login/actions";
+import { logoutAction } from "@/app/6415/login/actions";
 
 const navItems = [
-  { href: "/admin", label: "داشبورد", icon: LayoutDashboard },
-  { href: "/admin/services", label: "خدمات", icon: PanelsTopLeft },
-  { href: "/admin/posts", label: "مقالات", icon: FileText },
-  { href: "/admin/categories", label: "دسته‌بندی‌ها", icon: FolderTree },
-  { href: "/admin/media", label: "کتابخانه فایل", icon: Images },
-  { href: "/admin/leads", label: "درخواست‌ها", icon: Inbox },
+  { href: "/6415", label: "داشبورد", icon: LayoutDashboard },
+  { href: "/6415/services", label: "خدمات", icon: PanelsTopLeft },
+  { href: "/6415/posts", label: "مقالات", icon: FileText },
+  { href: "/6415/categories", label: "دسته‌بندی‌ها", icon: FolderTree },
+  { href: "/6415/media", label: "کتابخانه فایل", icon: Images },
+  { href: "/6415/leads", label: "درخواست‌ها", icon: Inbox },
 ] as const;
 
 export function AdminShell({
@@ -36,7 +36,7 @@ export function AdminShell({
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Link href="/admin" className="flex items-center gap-2">
+          <Link href="/6415" className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-orange-50 text-sm font-black text-brand-orange">
               پ
             </span>
@@ -71,7 +71,7 @@ export function AdminShell({
         >
           {navItems.map((item) => {
             const active =
-              item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
+              item.href === "/6415" ? pathname === "/6415" : pathname.startsWith(item.href);
             const Icon = item.icon;
 
             return (

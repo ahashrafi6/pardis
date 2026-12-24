@@ -16,7 +16,7 @@ const categorySchema = z.object({
 });
 
 function errorRedirect(message: string): never {
-  redirect(`/admin/categories?error=${encodeURIComponent(message)}`);
+  redirect(`/6415/categories?error=${encodeURIComponent(message)}`);
 }
 
 async function buildUniqueSlug(desired: string, currentId?: string): Promise<string> {
@@ -103,7 +103,7 @@ export async function saveCategoryAction(formData: FormData): Promise<void> {
     updateTag(`category-${slug}`);
   }
 
-  redirect("/admin/categories?saved=1");
+  redirect("/6415/categories?saved=1");
 }
 
 export async function deleteCategoryAction(formData: FormData): Promise<void> {
@@ -111,7 +111,7 @@ export async function deleteCategoryAction(formData: FormData): Promise<void> {
 
   const id = String(formData.get("id") ?? "");
   if (!id) {
-    redirect("/admin/categories");
+    redirect("/6415/categories");
   }
 
   const category = await prisma.category.findUnique({
@@ -120,7 +120,7 @@ export async function deleteCategoryAction(formData: FormData): Promise<void> {
   });
 
   if (!category) {
-    redirect("/admin/categories");
+    redirect("/6415/categories");
   }
 
   if (category._count.posts > 0) {
@@ -133,5 +133,5 @@ export async function deleteCategoryAction(formData: FormData): Promise<void> {
   updateTag("posts");
   updateTag(`category-${category.slug}`);
 
-  redirect("/admin/categories");
+  redirect("/6415/categories");
 }

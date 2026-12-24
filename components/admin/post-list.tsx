@@ -112,7 +112,7 @@ export function PostList({ posts }: { posts: PostRow[] }) {
                   </Link>
                 ) : null}
                 <Link
-                  href={`/admin/posts/${post.id}`}
+                  href={`/6415/posts/${post.id}`}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy px-3 py-2 text-xs font-bold text-white transition hover:bg-[#123b69]"
                 >
                   <FilePenLine className="h-3.5 w-3.5" aria-hidden="true" />

@@ -3,7 +3,7 @@ import { unsealData } from "iron-session";
 import { prisma } from "@/lib/db";
 import { BLOG_POSTS_PER_PAGE } from "@/lib/blog";
 
-const LOGIN_PATH = "/admin/login";
+const LOGIN_PATH = "/6415/login";
 const COOKIE_NAME = "pardis_admin_session";
 const NOT_FOUND_PATH = "/_not-found";
 const BLOG_CHECK_TTL_MS = 10_000;
@@ -26,6 +26,7 @@ function validPageNumber(raw: string | undefined): number | null {
 }
 
 const blogPathCache = new Map<string, { valid: boolean; expiresAt: number }>();
+const servicePathCache = new Map<string, { valid: boolean; expiresAt: number }>();
 
 async function checkBlogPath(pathname: string): Promise<boolean> {
   const segments = pathname.split("/").filter(Boolean);
@@ -114,6 +115,46 @@ async function isValidBlogPath(pathname: string): Promise<boolean> {
 }
 
 /**
+ * Service pages are streamed with PPR too, so an invalid slug would otherwise
+ * return a soft 404. Reject it here before the shell is sent.
+ */
+async function checkServicePath(pathname: string): Promise<boolean> {
+  const segments = pathname.split("/").filter(Boolean);
+
+  if (segments.length !== 2 || segments[0] !== "services") {
+    return false;
+  }
+
+  const service = await prisma.service.findFirst({
+    where: { slug: segments[1], status: "PUBLISHED", deletedAt: null },
+    select: { id: true },
+  });
+
+  return Boolean(service);
+}
+
+async function isValidServicePath(pathname: string): Promise<boolean> {
+  const cached = servicePathCache.get(pathname);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.valid;
+  }
+
+  try {
+    const valid = await checkServicePath(pathname);
+    servicePathCache.set(pathname, { valid, expiresAt: Date.now() + BLOG_CHECK_TTL_MS });
+
+    if (servicePathCache.size > 500) {
+      servicePathCache.clear();
+    }
+
+    return valid;
+  } catch (error) {
+    console.error("service proxy check failed", error);
+    return true;
+  }
+}
+
+/**
  * Gate every admin route before React renders, so unauthenticated requests
  * never receive admin HTML or data. The signature is verified here and the
  * session is verified again in the dashboard layout and every server action.
@@ -127,6 +168,20 @@ export async function proxy(request: NextRequest) {
 
   if (pathname.startsWith("/blog/")) {
     const valid = await isValidBlogPath(pathname);
+
+    if (!valid) {
+      return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+    }
+
+    return NextResponse.next();
+  }
+
+  if (pathname === "/services") {
+    return NextResponse.next();
+  }
+
+  if (pathname.startsWith("/services/")) {
+    const valid = await isValidServicePath(pathname);
 
     if (!valid) {
       return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
@@ -163,5 +218,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/blog/:path*"],
+  matcher: ["/6415", "/6415/:path*", "/blog/:path*", "/services/:path*"],
 };

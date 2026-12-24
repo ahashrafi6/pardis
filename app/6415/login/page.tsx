@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default async function AdminLoginPage() {
   const admin = await getCurrentAdmin();
   if (admin) {
-    redirect("/admin");
+    redirect("/6415");
   }
 
   return (

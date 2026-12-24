@@ -47,11 +47,11 @@ export async function loginAction(
   session.role = admin.role;
   await session.save();
 
-  redirect("/admin");
+  redirect("/6415");
 }
 
 export async function logoutAction(): Promise<void> {
   const session = await getSession();
   session.destroy();
-  redirect("/admin/login");
+  redirect("/6415/login");
 }

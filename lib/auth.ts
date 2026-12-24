@@ -53,7 +53,7 @@ export async function getCurrentAdmin(): Promise<AdminSession | null> {
 export async function requireAdmin(): Promise<AdminSession> {
   const admin = await getCurrentAdmin();
   if (!admin) {
-    redirect("/admin/login");
+    redirect("/6415/login");
   }
 
   return admin;

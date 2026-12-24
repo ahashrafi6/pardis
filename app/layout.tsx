@@ -93,7 +93,7 @@ const structuredData = {
       url: siteConfig.url,
       logo: `${siteConfig.url}/icon.svg`,
       email: siteConfig.email,
-      telephone: "+98-21-12345678",
+      telephone: "+989357289799",
       address: {
         "@type": "PostalAddress",
         addressLocality: "پردیس",

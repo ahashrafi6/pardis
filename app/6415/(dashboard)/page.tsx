@@ -17,11 +17,11 @@ export default async function AdminDashboardPage() {
   ]);
 
   const stats = [
-    { label: "کل مقالات", value: posts, icon: FileText, href: "/admin/posts" },
-    { label: "مقالات منتشرشده", value: publishedPosts, icon: Eye, href: "/admin/posts" },
-    { label: "پیش‌نویس مقالات", value: draftPosts, icon: FilePenLine, href: "/admin/posts" },
-    { label: "کل خدمات", value: services, icon: PanelsTopLeft, href: "/admin/services" },
-    { label: "درخواست‌ها", value: leads, icon: Users, href: "/admin/leads" },
+    { label: "کل مقالات", value: posts, icon: FileText, href: "/6415/posts" },
+    { label: "مقالات منتشرشده", value: publishedPosts, icon: Eye, href: "/6415/posts" },
+    { label: "پیش‌نویس مقالات", value: draftPosts, icon: FilePenLine, href: "/6415/posts" },
+    { label: "کل خدمات", value: services, icon: PanelsTopLeft, href: "/6415/services" },
+    { label: "درخواست‌ها", value: leads, icon: Users, href: "/6415/leads" },
   ];
 
   return (
@@ -33,14 +33,14 @@ export default async function AdminDashboardPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href="/admin/posts/new"
+            href="/6415/posts/new"
             className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-brand-navy transition hover:border-orange-200 hover:text-brand-orange"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             مقاله جدید
           </Link>
           <Link
-            href="/admin/services/new"
+            href="/6415/services/new"
             className="inline-flex items-center gap-2 rounded-xl bg-brand-orange px-4 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
@@ -74,7 +74,7 @@ export default async function AdminDashboardPage() {
             پیش‌نویس‌ها تا زمان انتشار در سایت نمایش داده نمی‌شوند.
           </p>
           <Link
-            href="/admin/posts"
+            href="/6415/posts"
             className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-orange transition hover:text-orange-700"
           >
             مدیریت مقالات <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -88,7 +88,7 @@ export default async function AdminDashboardPage() {
             بخش «خدمات» قابل ویرایش است.
           </p>
           <Link
-            href="/admin/services"
+            href="/6415/services"
             className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand-orange transition hover:text-orange-700"
           >
             مدیریت خدمات <ArrowLeft className="h-4 w-4" aria-hidden="true" />
