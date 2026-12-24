@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { cacheLife, cacheTag } from "next/cache";
 import { BLOG_POSTS_PER_PAGE } from "@/lib/blog";
 import { prisma } from "@/lib/db";
@@ -22,7 +23,7 @@ function latestDate(dates: (Date | null | undefined)[]): Date {
   return new Date(timestamps.length > 0 ? Math.max(...timestamps) : Date.now());
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheTag("posts", "services", "categories");
   cacheLife("hours");
@@ -144,4 +145,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   return entries;
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
+  return buildSitemap();
 }

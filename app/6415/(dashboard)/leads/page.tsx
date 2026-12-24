@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Inbox, MessageSquareText, Phone } from "lucide-react";
 import { prisma } from "@/lib/db";
 
@@ -24,6 +25,8 @@ const statusClass = {
 } as const;
 
 export default async function AdminLeadsPage() {
+  await connection();
+
   const leads = await prisma.lead.findMany({
     orderBy: { createdAt: "desc" },
     take: 200,

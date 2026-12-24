@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ArrowLeft, Eye, FilePenLine, FileText, PanelsTopLeft, Plus, Users } from "lucide-react";
 import { prisma } from "@/lib/db";
 
@@ -8,6 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminDashboardPage() {
+  await connection();
+
   const [posts, publishedPosts, draftPosts, services, leads] = await Promise.all([
     prisma.post.count({ where: { deletedAt: null } }),
     prisma.post.count({ where: { deletedAt: null, status: "PUBLISHED" } }),

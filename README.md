@@ -17,6 +17,30 @@ npm run dev
 
 سایت روی <http://localhost:3000> بالا می‌آید.
 
+## اجرای با Docker
+
+پیش‌نیاز: Docker و Docker Compose.
+
+```bash
+git clone https://github.com/ahashrafi6/pardis.git
+cd pardis
+cp .env.docker.example .env.docker
+# رمزها، SESSION_PASSWORD و اطلاعات ادمین را در .env.docker تغییر دهید
+docker compose --env-file .env.docker up -d --build
+```
+
+- `db`: MySQL 8 با دیتابیس `pardis` (utf8mb4) و حجم پایدار `mysql_data`.
+- `migrate`: قبل از اپ اجرا می‌شود، `prisma migrate deploy` را اعمال می‌کند و اگر جدول کاربران خالی باشد، داده اولیه (خدمات، مقالات، دسته‌بندی‌ها و کاربر ادمین) را seed می‌کند. با `SEED_ON_EMPTY=false` می‌توانید seed خودکار را خاموش کنید.
+- `app`: سرور standalone روی پورت `APP_PORT` (پیش‌فرض 3000)؛ آپلودها در حجم پایدار `uploads` ذخیره می‌شوند.
+
+پنل مدیریت: `http://localhost:3000/6415` — توقف: `docker compose down` (حجم‌ها حفظ می‌شوند) — حذف کامل داده‌ها: `docker compose down -v`.
+
+پشتیبان‌گیری از دیتابیس:
+
+```bash
+docker compose --env-file .env.docker exec db sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' > backup.sql
+```
+
 ## اسکریپت‌ها
 
 | دستور                  | توضیح                 |

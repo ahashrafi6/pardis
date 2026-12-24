@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ArrowLeft, CheckCircle2, FolderTree, Plus, TriangleAlert } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { toPersianDigits } from "@/lib/format";
@@ -20,6 +21,8 @@ type PageProps = {
 };
 
 export default async function AdminCategoriesPage({ searchParams }: PageProps) {
+  await connection();
+
   const [{ saved, error }, categories] = await Promise.all([
     searchParams,
     prisma.category.findMany({

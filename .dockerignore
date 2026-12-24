@@ -1,0 +1,28 @@
+node_modules
+.next
+out
+build
+coverage
+
+.git
+.gitignore
+.dockerignore
+
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Local uploads and archives are not part of the image
+public/uploads
+storage
+pardis.zip
+
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+
+# Local agent tooling and docs
+.agents
+skills-lock.json
+docs

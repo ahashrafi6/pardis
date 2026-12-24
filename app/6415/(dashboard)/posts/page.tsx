@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ArrowLeft, FolderTree, Plus } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { formatPostDate } from "@/lib/format";
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPostsPage() {
+  await connection();
+
   const posts = await prisma.post.findMany({
     where: { deletedAt: null },
     orderBy: [{ updatedAt: "desc" }],

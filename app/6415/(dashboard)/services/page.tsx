@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ArrowLeft, ExternalLink, Eye, FilePenLine, Plus } from "lucide-react";
 import { prisma } from "@/lib/db";
 
@@ -20,6 +21,8 @@ const statusClass = {
 } as const;
 
 export default async function AdminServicesPage() {
+  await connection();
+
   const services = await prisma.service.findMany({
     where: { deletedAt: null },
     orderBy: [{ order: "asc" }, { title: "asc" }],
