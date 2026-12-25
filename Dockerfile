@@ -28,6 +28,7 @@ RUN git clone --depth 1 --branch "${REPO_REF}" "${REPO_URL}" . \
   && rm -rf .git
 
 # Install dependencies and generate the Prisma client for the Linux runtime.
+# `prisma generate` is code generation only; it opens no database connection.
 FROM base AS deps
 
 COPY --from=source /src/package.json /src/package-lock.json ./
@@ -42,8 +43,6 @@ COPY --from=source /src/. .
 
 ARG NEXT_PUBLIC_SITE_URL=https://pardis-service.ir
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
-# next build does not query the database, but Prisma needs a syntactically valid URL.
-ENV DATABASE_URL="mysql://build:build@127.0.0.1:3306/pardis"
 
 RUN npm run build
 

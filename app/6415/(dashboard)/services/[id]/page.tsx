@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { CheckCircle2, ExternalLink } from "lucide-react";
 import { prisma } from "@/lib/db";
@@ -14,6 +15,8 @@ type PageProps = {
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  await connection();
+
   const { id } = await params;
   const service = await prisma.service.findUnique({ where: { id }, select: { title: true } });
 
@@ -23,6 +26,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function EditServicePage({ params, searchParams }: PageProps) {
+  await connection();
+
   const { id } = await params;
   const { saved } = await searchParams;
 

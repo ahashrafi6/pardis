@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { House } from "lucide-react";
 import { getCurrentAdmin } from "@/lib/auth";
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminLoginPage() {
+  await connection();
+
   const admin = await getCurrentAdmin();
   if (admin) {
     redirect("/6415");
